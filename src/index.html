@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self';">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="INFINITY BUSINESS OS — مساحة عمل عربية لإدارة العملاء والمبيعات والمشروعات والمالية دون اتصال دائم بالإنترنت.">
+  <title>INFINITY BUSINESS OS</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span>∞</span></div>
+        <div class="brand-copy"><strong>INFINITY</strong><small>BUSINESS COMMAND CENTER</small></div>
+      </div>
+      <div class="workspace-label">مساحة العمل</div>
+      <nav class="nav" id="main-nav">
+        <button class="nav-item active" data-nav="dashboard"><span class="nav-icon">▦</span><span>نظرة عامة</span></button>
+        <div class="nav-caption">إدارة المبيعات</div>
+        <button class="nav-item" data-nav="leads"><span class="nav-icon">◎</span><span>العملاء المحتملون</span><b id="lead-count" class="nav-count">0</b></button>
+        <button class="nav-item" data-nav="clients"><span class="nav-icon">♙</span><span>العملاء</span></button>
+        <button class="nav-item" data-nav="services"><span class="nav-icon">◇</span><span>الخدمات والمنتجات</span></button>
+        <button class="nav-item" data-nav="orders"><span class="nav-icon">▤</span><span>الطلبات والمبيعات</span></button>
+        <div class="nav-caption">إدارة التنفيذ</div>
+        <button class="nav-item" data-nav="projects"><span class="nav-icon">▣</span><span>المشروعات</span></button>
+        <button class="nav-item" data-nav="tasks"><span class="nav-icon">✓</span><span>المهام</span></button>
+        <button class="nav-item" data-nav="channels"><span class="nav-icon">⌘</span><span>قنوات البيع</span></button>
+        <div class="nav-caption">المال والنمو</div>
+        <button class="nav-item" data-nav="finance"><span class="nav-icon">◈</span><span>المالية</span></button>
+        <button class="nav-item" data-nav="opportunities"><span class="nav-icon">✧</span><span>الفرص التجارية</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-status"><span class="status-dot"></span><div><strong>وضع محلي آمن</strong><small>البيانات محفوظة على هذا الجهاز</small></div></div>
+        <button class="nav-item" data-nav="settings"><span class="nav-icon">⚙</span><span>الإعدادات والنسخ الاحتياطي</span></button>
+        <div class="sidebar-foot">INFINITY MEN2 <span>•</span> v1.1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span>∞</span> INFINITY BUSINESS OS</div>
+        <div class="breadcrumb"><span>مساحة العمل</span><b>/</b><strong id="page-breadcrumb">نظرة عامة</strong></div>
+        <div class="top-actions">
+          <label class="global-search"><span>⌕</span><input id="global-search" type="search" placeholder="ابحث في كل السجلات..." autocomplete="off"><kbd>Ctrl K</kbd></label>
+          <button class="icon-button" id="backup-shortcut" title="نسخة احتياطية">⇩</button>
+          <div class="topbar-status"><span class="status-dot"></span><span>محفوظ على جهازك</span></div><div class="avatar" title="INFINITY MEN2">IM</div>
+        </div>
+      </header>
+      <section class="page-wrap" id="page-content" aria-live="polite">
+        <div class="loading"><div class="spinner"></div><span>جارٍ تجهيز مساحة العمل...</span></div>
+      </section>
+      <footer class="app-footer"><span>INFINITY BUSINESS OS</span><span>برنامج إدارة أعمال محلي — لا تتم مزامنة البيانات مع أي خادم</span></footer>
+    </main>
+  </div>
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head"><div><span class="eyebrow" id="modal-eyebrow">إدارة السجل</span><h2 id="modal-title">إضافة سجل</h2></div><button class="close-button" id="modal-close" aria-label="إغلاق">×</button></div>
+      <form id="record-form" novalidate><div id="modal-fields" class="form-grid"></div><div class="form-error" id="form-error"></div><div class="modal-actions"><button type="button" class="btn btn-ghost" id="modal-cancel">إلغاء</button><button type="submit" class="btn btn-primary" id="modal-submit">حفظ البيانات</button></div></form>
+    </section>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+</body>
+</html>
